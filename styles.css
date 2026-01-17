@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from 3D elements */
+}
+
+/* User Menu & Dashboard Buttons (Moved from inline) */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-greeting {
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.dashboard-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: #10b981;
+  color: white;
+  text-decoration: none !important;
+  /* Ensure no underline */
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.dashboard-btn:hover {
+  background: #059669;
+  color: white;
+}
+
+.login-btn.logged-out {
+  background: #fbbf24;
+  color: #111827;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none !important;
+  border: none;
+}
+
+.login-btn.logged-out:hover {
+  background: #f59e0b;
+}
+
+
+/* 3D Circular Carousel Book Strip */
+.book-strip {
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+  width: 100%;
+  height: 250px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.book-strip-inner {
+  position: relative;
+  width: 140px;
+  height: 200px;
+  transform-style: preserve-3d;
+  animation: rotate-carousel 20s infinite linear;
+}
+
+.book-type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111827;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  /* The "book turning" overlap effect comes from the rotation + Z-space */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Anchor tag specific linkage */
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.book-type img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-type span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* 
+   Positioning 12 items in a circle. 
+   Angle between items = 360 / 12 = 30 degrees.
+   TranslateZ distance approx = (Width / 2) / tan(15deg) 
+   Width 140 -> 70 / 0.267 ≈ 260px.
+   We want overlap, so we reduce Z slightly or keep it tight.
+*/
+.book-type:nth-child(1) {
+  transform: rotateY(0deg) translateZ(300px);
+}
+
+.book-type:nth-child(2) {
+  transform: rotateY(30deg) translateZ(300px);
+}
+
+.book-type:nth-child(3) {
+  transform: rotateY(60deg) translateZ(300px);
+}
+
+.book-type:nth-child(4) {
+  transform: rotateY(90deg) translateZ(300px);
+}
+
+.book-type:nth-child(5) {
+  transform: rotateY(120deg) translateZ(300px);
+}
+
+.book-type:nth-child(6) {
+  transform: rotateY(150deg) translateZ(300px);
+}
+
+.book-type:nth-child(7) {
+  transform: rotateY(180deg) translateZ(300px);
+}
+
+.book-type:nth-child(8) {
+  transform: rotateY(210deg) translateZ(300px);
+}
+
+.book-type:nth-child(9) {
+  transform: rotateY(240deg) translateZ(300px);
+}
+
+.book-type:nth-child(10) {
+  transform: rotateY(270deg) translateZ(300px);
+}
+
+.book-type:nth-child(11) {
+  transform: rotateY(300deg) translateZ(300px);
+}
+
+.book-type:nth-child(12) {
+  transform: rotateY(330deg) translateZ(300px);
+}
+
+@keyframes rotate-carousel {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+
+/* Featured Books Section Styling */
+.featured-section {
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+
+
+/* Pause on hover to let users look */
+.book-strip:hover .book-strip-inner {
+  animation-play-state: paused;
+}
+
+
+/* Header */
+header {
+  background: #111827;
+  color: #fff;
+  padding: 1rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none !important;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: #fbbf24;
+}
+
+.login-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+  text-decoration: none !important;
+}
+
+.login-btn:hover {
+  text-decoration: none !important;
+}
+
+/* Main layout */
+main {
+  flex: 1;
+  padding: 3rem 5%;
+  display: flex;
+  flex-direction: column;
+  /* Changed to column to stack hero and carousel */
+  align-items: stretch;
+  gap: 4rem;
+}
+
+/* Hero Section */
+.hero-text {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  margin: 0 auto 2rem;
+  color: #4b5563;
+  max-width: 600px;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none !important;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  text-decoration: none !important;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.btn-outline:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  text-decoration: none !important;
+}
+
+.hero-highlight {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.hero-stat {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Footer */
+footer {
+  background: #111827;
+  color: #9ca3af;
+  padding: 2rem 5%;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-top: auto;
+}

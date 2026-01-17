@@ -1,0 +1,172 @@
+/* Base Reset & Fonts - keeping consistent with site feel but independent */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+/* Header - specific to dashboard */
+header {
+    background: #111827;
+    color: white;
+    padding: 1rem 2rem;
+    /* Reduced horizontal padding for consistency */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    /* Vendor prefix first */
+    background-clip: text;
+    /* Standard property */
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #fbbf24;
+}
+
+/* Dashboard Specific Layout */
+.dashboard-container {
+    /* Full width layout instead of centered container */
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    /* Wider sidebar */
+    min-height: calc(100vh - 72px);
+    /* Full height minus header */
+    gap: 0;
+    /* Removing gap here to let internal padding handle spacing */
+}
+
+/* Sidebar Navigation */
+.dash-sidebar {
+    background: white;
+    padding: 2rem;
+    /* increased padding */
+    border-right: 1px solid #e5e7eb;
+    height: 100%;
+    /* Full height of container */
+}
+
+.dash-menu li {
+    list-style: none;
+    margin-bottom: 0.75rem;
+    /* More space between items */
+}
+
+.dash-menu a {
+    display: block;
+    padding: 1rem 1.25rem;
+    /* Larger click areas */
+    border-radius: 8px;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.dash-menu a:hover,
+.dash-menu a.active {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+/* Main Content Area */
+.dash-content {
+    background-color: #f9fafb;
+    padding: 3rem 4rem;
+    /* Significant padding around content */
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    /* More space between sections */
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 3rem;
+    /* Larger card padding */
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+}
+
+.welcome-card h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* Wider cards */
+    gap: 2rem;
+    /* More space between cards */
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #fbbf24;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    /* Bolder */
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Buttons */
+.login-btn {
+    background: #dc2626;
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.login-btn:hover {
+    background: #b91c1c;
+}

@@ -1,0 +1,122 @@
+/* category.css */
+.category-hero {
+    position: relative;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    height: 450px;
+    /* Slightly taller */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    border-radius: 0 0 2rem 2rem;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.2);
+    /* Slight darkening for readability */
+    padding: 2rem;
+    border-radius: 16px;
+    backdrop-filter: blur(4px);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: #e0e7ff;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Floating Bubbles */
+.floating-category {
+    position: absolute;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+    will-change: transform;
+    /* Performance optimization */
+    user-select: none;
+}
+
+.floating-category:hover {
+    background: rgba(255, 255, 255, 0.95);
+    color: #4f46e5;
+    transform: scale(1.1);
+    z-index: 20;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: white;
+}
+
+.floating-category.active {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: white;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+}
+
+.floating-category i {
+    margin-right: 8px;
+    font-size: 1em;
+}
+
+/* Smoother, simpler roaming animation */
+@keyframes roam {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    33% {
+        transform: translate(30px, -30px);
+    }
+
+    66% {
+        transform: translate(-20px, 20px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* Results Header */
+.category-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.results-title h2 {
+    font-size: 2rem;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.results-count {
+    color: #6b7280;
+}
